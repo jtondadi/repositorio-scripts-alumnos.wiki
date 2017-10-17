@@ -46,45 +46,19 @@ $ ped=`${variable} tipeado`
 $ busca=`find . -name`
 
 Estructuras de órdenes
-Bucle FOR
+Bucle FOR     .... while ... until ... 
 for variable [in lista]
-do
-ordenes
-done
-- En lista se pueden utilizar comodines "* y ?"
+ do
+  ordenes
+ done
+
 IF-THEN-ELSE-ELIF-FI
 - If existe condición ENTONCES ...
 if orden_cond
  then
   ordenes
 fi
-- If existe condición ENTONCES ... SINO ...
-if orden_cond
- then
-  ordenes
- else
-  ordenes
-fi
-- If ENCADENADO
-posibilidad 1
-if orden_cond
- then
-  ordenes
-elif orden_cond
-  then
-   ordenes
-  [else
-   ordenes]
- fi
 
-posibilidad 2
-if orden_cond
- then
-   ordenes
-  else if orden_cond
-    then
-     ordenes
-[else
-  ordenes]
- fi
-fi
+case / select (menús)
+
+ 
