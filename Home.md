@@ -193,7 +193,4 @@ Permite ejecutar operaciones aritméticas en un proceso.
 	expr $1 + $2 + $3
 		var="expr $1 + ... " --- var=`expr $1 + $2 ... `
 ``` 
-
--------------------------- | -------------------- | -------------------------
-Comando TEST (comparación) | -------------------- | --------------------------
-NUMERICOS                  | FICHEROS             | CADENAS
+NUMERICOS   | FICHEROS     | CADENAS
