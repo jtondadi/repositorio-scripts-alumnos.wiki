@@ -203,7 +203,8 @@ Permite ejecutar operaciones aritméticas en un proceso.
   {
    instrucción
    }
--> serán llamadas por el nombre_función (sin paréntesis)
+
+-> serán llamadas por el nombre_función, dentro del control del programa-script (sin paréntesis)
 
 
 ```
