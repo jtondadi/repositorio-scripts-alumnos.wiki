@@ -192,7 +192,9 @@ Permite ejecutar operaciones aritméticas en un proceso.
 - \+ suma, - resta, % resto, / división, * multiplicación
 	expr $1 + $2 + $3
 		var="expr $1 + ... " --- var=`expr $1 + $2 ... `
-``` 
+```
+ 
+```
 |-------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------|
 |NUMERICOS                  | FICHEROS                                                        | CADENAS                                                  |
 |-------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------|
@@ -216,3 +218,4 @@ Permite ejecutar operaciones aritméticas en un proceso.
 |                           |-ot más antiguo (ruta1 -ot ruta2)                                |  operadores lógicos                                      |
 |                           |-nt cadena caracteres (longitud mayor que 0) (ruta1 -nt ruta2)?  |                                                          |
 |-------------------------- |---------------------------------------------------------------  | ---------------------------------------------------------|
+```
