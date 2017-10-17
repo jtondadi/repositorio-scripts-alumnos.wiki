@@ -192,7 +192,7 @@ Permite ejecutar operaciones aritméticas en un proceso.
 
 - \+ suma, - resta, % resto, / división, * multiplicación
 	expr $1 + $2 + $3
-		var="expr $1 + ... " --- var=`expr $1 + $2 ... `
+		var="expr $1 + ... " --->>> var=`expr $1 + $2 ... `
 ```
 
 **FUNCIONES**
@@ -233,3 +233,33 @@ Permite ejecutar operaciones aritméticas en un proceso.
 |                           |-nt cadena caracteres (longitud mayor que 0) (ruta1 -nt ruta2)?  |                                                          |
 |-------------------------- |---------------------------------------------------------------  | ---------------------------------------------------------|
 ```
+
+
+```
+**METACARACTERES**
+ - Interrogación "?"   un carácter ............... a? - a1, a2, az, a:, ...
+ - Asterisco     "*"   uno o varios carácteres ... a* - todo lo que empiece por a
+ - Corchetes     "[ ]" cualquier valor encerrado . a[1-5] .. a1,a2,..,a5
+                                                   a[!xyz] . con "a", y distintos de x,y o z
+**AGRUPAMIENTO DE ÓRDENES**
+ord1;ord2;ord3           - ejecución sucesiva e indenpendiente
+(ord1;ord2;ord3)         - en conjunto
+(ord1;ord2;ord3>archivo) - redireccionamiento hacia un archivo
+{ord1;ord2;ord3}         - ejecución de las 3 órdenes sin generar otros nuevos, y los cambios permanecen en el entorno.
+ord1&&ord2               - ejecución de ord2, si ord1 ha tenido éxito
+ord1||ord2               - ejecución de ord2, si ord1 no ha tenido éxito
+ord1|ord2                - ejecución de ord1, y encauza o envía su salida como entrada de ord2   
+  (cat archivo | grep "busca")
+
+**ELIMINACIÓN DE SIGNIFICADOS ESPECIALES**
+CARACTERES ESPECIALES: *, &, $
+ "&" ejecución en segundo plano.
+ "*" todos
+ "$" parámetros
+
+\    . inhibe la interpretación del siguiente carácter (parámetros, ...)
+' '  . impide la interpretación de todo lo incluido entre comillas "simples"
+"    . evita la interpretación de los carácteres incluidos salvo "$", "\", ...
+` `  . provoca la ejecución de la orden incluida 
+ (x=`pwd`  - guarda en la variable x el valor de pwd)
+ (expr=` ... ` - realiza la operación aritmética) 
