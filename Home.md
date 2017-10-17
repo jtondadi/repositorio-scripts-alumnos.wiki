@@ -194,7 +194,18 @@ Permite ejecutar operaciones aritméticas en un proceso.
 	expr $1 + $2 + $3
 		var="expr $1 + ... " --- var=`expr $1 + $2 ... `
 ```
- 
+
+**FUNCIONES**
+
+- Las funciones serán definidas al inicio del programa.
+	
+ nombre_función()
+  {
+   instrucción
+   }
+-> serán llamadas por el nombre_función (sin paréntesis)
+
+
 ```
 |-------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------|
 |NUMERICOS                  | FICHEROS                                                        | CADENAS                                                  |
