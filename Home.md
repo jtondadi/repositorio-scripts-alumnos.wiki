@@ -81,7 +81,7 @@ Instrucción ----  UNTIL y WHILE ----
 ```
 
 ```
-  Instrucciónl: --- IF -----
+  Instrucción: --- IF -----
     (si se cumple la condición "THEN" o no "ELSE")
    
     if condición
@@ -166,3 +166,58 @@ done
 	Permite realizar bucles infinitos.
 	while true (do while .t.)
 ```
+
+```
+**PARAMETROS**
+
+- $1 ... $9 ------> shift (para ir cambiando el parametro)
+- $0 nombre de fichero (guión del shell que se ejecuta)
+- $- argumentos o indicadores utilizados
+- $* suma de todos los valores
+- $# número de parametros (no tiene en cuenta $0)
+- $? valor de ejecución de un comando: 0 - ejecución ok; 1 – error; 2 - error de dispositivo
+- $@ la lista de todos los parametros pasados (for {VAR} in $@)
+- $$ contiene el PID
+- $! contiene el PPID
+
+```
+
+```
+**Cálculos aritméticos**
+
+- expr
+Permite ejecutar operaciones aritméticas en un proceso.
+		expr op1 op2 op3 ...
+
+- \+ suma, - resta, % resto, / división, * multiplicación
+	expr $1 + $2 + $3
+		var="expr $1 + ... " --- var=`expr $1 + $2 ... `
+``` 
+
+
+--------------------------|---------------------------------------------------------------|---------------------------------------------------------
+Comando TEST (comparación)
+--------------------------|---------------------------------------------------------------|---------------------------------------------------------
+NUMERICOS                 | FICHEROS                                                      | CADENAS
+--------------------------|---------------------------------------------------------------|---------------------------------------------------------
+test num1 <operador> num2 | test <operador> fichero                                       | test cad1 <operador1> cad2
+                          | test (comparar existencia de archivos)                        | test <operador2> cad1
+                          | 0 - cierto, 1 - falso                                         | cadena -> para cadenas nula " $cadena "
+--------------------------|---------------------------------------------------------------|---------------------------------------------------------
+-eq (igual que)           |-a fichero existente                                           | Igual ............................... cadena1  = cadena2 
+-ne (distinto)            |-b fichero bloque                                              | Distinto ............................ cadena1 != cadena2
+-gt (mayor que)           |-c fichero caracteres                                          | Cadena con datos o longitud > 0  .... -n cadena1
+-lt (menor que)           |-d fichero directorio                                          | Cadena no nula ...................... str cadena1
+-qe (mayor o igual que)   |-f fichero normal                                              | Cadena vacía o longitud 0 ........... -z cadena1
+-le (menor o igual que)   |-h vínculo símbolico                                           |
+                          |-r permiso lectura                                             | op1
+                          |-s fichero no vacío                                            | ==,= igual que, != distintas, <, >
+                          |-w permiso escritura                                           | 
+                          |-x permiso ejecución                                           | op2
+                          |-L enlace símbolico                                            | -z longitud 0, -n superior a 0
+                          |-O propietario nosotros                                        |
+                          |-G grupo nosotros                                              | op3
+                          |-ot más antiguo (ruta1 -ot ruta2)                              | operadores lógicos
+                          |-nt cadena caracteres (longitud mayor que 0) (ruta1 -nt ruta2)?|
+--------------------------|---------------------------------------------------------------|---------------------------------------------------------
+
