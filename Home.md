@@ -1,4 +1,4 @@
-[wiki home](https://github.com/mbelanabel/repositorio-scripts-alumnos/wiki)
+- [wiki home](https://github.com/mbelanabel/repositorio-scripts-alumnos/wiki)
 
 ###### *Programación Shell Scripts - Juan Tonda*
 ## SHELL SCRIPT (Linux)
